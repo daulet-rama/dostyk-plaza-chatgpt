@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Dostyk Plaza · Алматы</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e39;background:#e9eff2;font:14px "Segoe UI",sans-serif;overflow:hidden}canvas{display:block;touch-action:none}
+aside,footer,#detail{position:fixed;background:#fcfdfdf2;border:1px solid #fff;border-radius:18px;box-shadow:0 7px 30px #1d374615;backdrop-filter:blur(10px)}
+aside{left:22px;top:22px;padding:20px;width:244px}h1{letter-spacing:-1px;font-weight:600;font-size:27px;line-height:1.1;margin:4px 0 12px}
+small{font-size:11px;letter-spacing:1.7px;color:#53727f;font-weight:600;text-transform:uppercase}
+button,input{font:inherit;color:inherit}button{background:none;border:0;border-radius:10px;padding:9px 10px;cursor:pointer;font-weight:500}button:hover{background:#deebe9}
+.row{display:flex;gap:4px}.row button{flex:1;background:#e5efee;font-size:13px}.row button:hover{background:#cadeda}
+#levels{display:grid;gap:4px;margin:16px 0 12px}#levels div{display:flex;border-radius:10px;align-items:center;background:#f1f3f4;padding:0 6px;gap:6px}#levels div.on{background:#155c61;color:white}
+#levels button{display:flex;justify-content:space-between;flex:1;align-items:baseline}#levels button:hover{background:#8bbab940}#levels span{font-size:12px;opacity:.8}
+input[type=checkbox]{accent-color:#268985;cursor:pointer;width:16px;height:16px}input[type=range]{accent-color:#155c61;width:100%;cursor:pointer}
+#q{border:1px solid #d1dddf;padding:10px 12px;border-radius:10px;width:100%;outline-color:#155c61;background:#fff}
+#results{max-height:23vh;overflow:auto}#results button{text-align:left;width:100%;font-size:13px}
+footer{bottom:20px;left:calc(50% + 100px);transform:translateX(-50%);padding:6px;display:flex;gap:5px;align-items:center;white-space:nowrap}footer input{max-width:124px}
+#detail{right:20px;top:20px;padding:20px;width:244px}#detail h2{margin:8px 0;font-weight:550;overflow-wrap:anywhere}#detail p{margin:6px 0}#close{float:right;padding:1px 5px}
+#status{position:fixed;inset:47% 8% auto;text-align:center;pointer-events:none}
+#note{position:fixed;left:24px;bottom:22px;font-size:11px;color:#38525c;line-height:1.6}#open{pointer-events:auto}
+@media(max-width:850px){aside{left:8px;top:8px;width:180px;padding:10px}h1{font-size:20px}#levels{margin:6px 0}#levels button{padding:5px}footer{left:50%;bottom:8px;max-width:99%;overflow:auto}#note{display:none}#detail{right:6px;top:8px;width:165px;padding:10px}footer button{font-size:12px;padding:7px}footer input{max-width:76px}}
+</style></head>
+<body>
+<aside><small>Алматы &nbsp; / &nbsp; 3D-модель</small><h1>Dostyk Plaza</h1>
+<div class="row"><button id="all">Всё здание</button><button id="split">По этажам</button></div>
+<div id="levels"></div>
+<input id="q" placeholder="Номер или название" autocomplete="off" aria-label="Поиск помещения"><div id="results"></div>
+</aside>
+<footer><button id="home">Общий вид</button><button id="top">Сверху</button><button id="cross">Разрез</button><input type="range" min="-110" max="90" value="38" aria-label="Положение разреза" id="clip" disabled></footer>
+<div id="note">Мышь — вращение · ПКМ — сдвиг<br>Колесо — масштаб · Двойной щелчок — помещение<br>Контуры © OpenStreetMap contributors · ODbL</div>
+<div id="detail" hidden><button id="close" aria-label="Закрыть">×</button><small id="num"></small><h2 id="name"></h2><p id="area"></p><p id="label"></p><p id="extra"></p></div>
+<div id="status">Загрузка локальной модели…</div>
+<script src="app.js"></script></body></html>
+
